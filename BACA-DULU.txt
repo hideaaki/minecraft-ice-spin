@@ -16,3 +16,5 @@ COMMAND (perlu cheat/OP)
   /spinwheel menang <nama>               kamu yang tentukan pemenang
   /spinwheel menang <nama> <peserta>     sama, dengan peserta tertentu
   /spinwheel batal
+
+HADIAH: Botol Tinta. Klik kanan untuk melempar; kena = buta + layar kecipratan + boat oleng 7 detik.

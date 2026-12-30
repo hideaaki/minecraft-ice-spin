@@ -71,14 +71,14 @@ public final class SpinManager {
 		sisaTick = DURASI;
 
 		List<String> names = list.stream().map(p -> p.getName().getString()).toList();
-		kirim(c.getSource().getServer(), new SpinPayload(names, index, DURASI));
+		kirim(c.getSource().getServer(), new SpinPayload(names, list.stream().map(p -> p.getUUID()).toList(), index, DURASI));
 		c.getSource().sendSuccess(() -> Component.literal("Spin dimulai!"), false);
 		return 1;
 	}
 
 	private static int batal(CommandContext<CommandSourceStack> c) {
 		pemenang = null;
-		kirim(c.getSource().getServer(), new SpinPayload(List.of(), 0, 0));
+		kirim(c.getSource().getServer(), new SpinPayload(List.of(), List.of(), 0, 0));
 		c.getSource().sendSuccess(() -> Component.literal("Spin dibatalkan."), false);
 		return 1;
 	}
@@ -96,12 +96,13 @@ public final class SpinManager {
 		pemenang = null;
 		if (p == null) return; // pemenang keluar server
 
-		ItemStack busur = new ItemStack(IceSpin.BUSUR);
-		if (!p.getInventory().add(busur)) {
-	p.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(
-			p.level(), p.getX(), p.getY(), p.getZ(), busur));
-}
+		ItemStack botol = new ItemStack(IceSpin.BOTOL);
+		if (!p.getInventory().add(botol)) {
+			p.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(
+					p.level(), p.getX(), p.getY(), p.getZ(), botol));
+		}
+
 		server.getPlayerList().broadcastSystemMessage(
-				Component.literal("§6" + p.getName().getString() + " §emendapatkan Busur Penghancur Boat!"), false);
+				Component.literal("§6" + p.getName().getString() + " §emendapatkan Botol Tinta!"), false);
 	}
 }
