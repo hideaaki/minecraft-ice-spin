@@ -97,8 +97,10 @@ public final class SpinManager {
 		if (p == null) return; // pemenang keluar server
 
 		ItemStack busur = new ItemStack(IceSpin.BUSUR);
-		if (!p.getInventory().add(busur)) p.drop(busur, false);
-
+		if (!p.getInventory().add(busur)) {
+	p.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(
+			p.level(), p.getX(), p.getY(), p.getZ(), busur));
+}
 		server.getPlayerList().broadcastSystemMessage(
 				Component.literal("§6" + p.getName().getString() + " §emendapatkan Busur Penghancur Boat!"), false);
 	}
