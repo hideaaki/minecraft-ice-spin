@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "icespin",
+  "version": "${version}",
+  "name": "Ice Boat Spin Wheel",
+  "description": "Spin wheel untuk busur penghancur boat",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["id.icespin.IceSpin"],
+    "client": ["id.icespin.client.IceSpinClient"]
+  },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.3", "java": ">=25", "fabric-api": "*" }
+}

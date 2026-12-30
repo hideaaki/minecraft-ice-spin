@@ -1,0 +1,18 @@
+ICE BOAT SPIN WHEEL - Fabric, Minecraft 26.3, butuh Java 25 + Fabric API
+
+CARA BUILD (pilih satu)
+A) Di PC: install JDK 25, buka terminal di folder ini:
+     Windows : gradlew.bat build
+     Mac/Linux: chmod +x gradlew && ./gradlew build
+   Hasil: build/libs/icespin-1.0.0.jar
+B) Tanpa PC kuat: upload semua isi folder (termasuk .github) ke repo GitHub,
+   buka tab Actions, tunggu selesai, download artifact "icespin-mod".
+
+Pasang jar + Fabric API di folder mods SERVER dan SEMUA pemain.
+
+COMMAND (perlu cheat/OP)
+  /spinwheel mulai                       acak, semua pemain (selain spectator)
+  /spinwheel mulai <peserta>             acak, peserta tertentu
+  /spinwheel menang <nama>               kamu yang tentukan pemenang
+  /spinwheel menang <nama> <peserta>     sama, dengan peserta tertentu
+  /spinwheel batal
